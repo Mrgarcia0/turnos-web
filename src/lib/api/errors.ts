@@ -4,6 +4,8 @@ export const UNEXPECTED_ERROR_MESSAGE = 'Ocurrió un error, intenta de nuevo'
 export const GENERIC_LOGIN_ERROR_MESSAGE = 'Correo o contraseña incorrectos'
 export const RATE_LIMITED_ERROR_MESSAGE = 'Demasiados intentos, espera un minuto'
 export const SESSION_EXPIRED_MESSAGE = 'Tu sesión expiró, inicia sesión de nuevo'
+export const NETWORK_ERROR_MESSAGE =
+  'No se pudo conectar con el servidor. Revisa tu conexión e intenta de nuevo'
 
 /** Spanish copy for the stable error codes returned by the API. */
 const ERROR_MESSAGES: Record<string, string> = {
@@ -11,7 +13,9 @@ const ERROR_MESSAGES: Record<string, string> = {
   RATE_LIMITED: RATE_LIMITED_ERROR_MESSAGE,
   VALIDATION_ERROR: 'Revisa los datos ingresados',
   UNAUTHORIZED: GENERIC_LOGIN_ERROR_MESSAGE,
+  NETWORK_ERROR: NETWORK_ERROR_MESSAGE,
   NOT_FOUND: 'No encontramos lo que buscabas',
+  QUEUE_NOT_FOUND: 'No encontramos esa cola',
   QUEUE_PAUSED: 'La cola está pausada',
 }
 
@@ -55,6 +59,15 @@ export function toApiRequestError(error: unknown): ApiRequestError {
     if (isApiError(body)) {
       return new ApiRequestError(body)
     }
+  }
+
+  // A request that never reached the server (offline, ERR_CONNECTION_REFUSED, ...)
+  // rejects with a TypeError rather than an HTTP error body.
+  if (error instanceof TypeError) {
+    return new ApiRequestError({
+      code: 'NETWORK_ERROR',
+      message: NETWORK_ERROR_MESSAGE,
+    })
   }
 
   return new ApiRequestError({ code: 'UNKNOWN', message: UNEXPECTED_ERROR_MESSAGE })

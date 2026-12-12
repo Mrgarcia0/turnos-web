@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import {
   GENERIC_LOGIN_ERROR_MESSAGE,
+  NETWORK_ERROR_MESSAGE,
   RATE_LIMITED_ERROR_MESSAGE,
   toApiRequestError,
 } from '../../lib/api/errors'
@@ -47,9 +48,18 @@ export function LoginPage() {
       await login(email.trim(), password)
       navigate(redirectState.from?.pathname ?? '/dashboard', { replace: true })
     } catch (error) {
-      // Credentials errors stay generic so we never reveal which field was wrong.
-      const isRateLimited = toApiRequestError(error).code === 'RATE_LIMITED'
-      setFormError(isRateLimited ? RATE_LIMITED_ERROR_MESSAGE : GENERIC_LOGIN_ERROR_MESSAGE)
+      // Credentials errors stay generic so we never reveal which field was wrong,
+      // but a network failure must not read as a wrong password.
+      const code = toApiRequestError(error).code
+
+      if (code === 'NETWORK_ERROR') {
+        setFormError(NETWORK_ERROR_MESSAGE)
+      } else if (code === 'RATE_LIMITED') {
+        setFormError(RATE_LIMITED_ERROR_MESSAGE)
+      } else {
+        setFormError(GENERIC_LOGIN_ERROR_MESSAGE)
+      }
+
       setIsSubmitting(false)
     }
   }

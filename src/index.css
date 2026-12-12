@@ -1,1 +1,20 @@
 @import 'tailwindcss';
+
+/* When printing the QR code, hide everything except the marked area. */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  [data-print-area],
+  [data-print-area] * {
+    visibility: visible;
+  }
+
+  [data-print-area] {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    width: 100%;
+  }
+}
