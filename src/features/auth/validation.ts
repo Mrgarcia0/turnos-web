@@ -43,9 +43,7 @@ export function validateLogin(values: LoginFormValues): Record<string, string> {
   return errors
 }
 
-export function validateRegister(
-  values: RegisterFormValues,
-): Record<string, string> {
+export function validateRegister(values: RegisterFormValues): Record<string, string> {
   const errors: Record<string, string> = {}
 
   if (!values.name.trim()) {

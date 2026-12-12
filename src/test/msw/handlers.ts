@@ -112,7 +112,12 @@ export const handlers = [
 
     if (email === testBusiness.email) {
       return HttpResponse.json(
-        { error: { code: 'EMAIL_ALREADY_IN_USE', message: 'Email is already registered' } },
+        {
+          error: {
+            code: 'EMAIL_ALREADY_IN_USE',
+            message: 'Email is already registered',
+          },
+        },
         { status: 409 },
       )
     }

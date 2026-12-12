@@ -30,7 +30,10 @@ export const routes: RouteObject[] = [
             element: <BusinessLayout />,
             children: [
               { path: '/dashboard', element: <QueuesListPage /> },
-              { path: '/dashboard/queues/:queueId', element: <QueuePanelPage /> },
+              {
+                path: '/dashboard/queues/:queueId',
+                element: <QueuePanelPage />,
+              },
             ],
           },
         ],

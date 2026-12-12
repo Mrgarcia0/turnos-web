@@ -2,12 +2,7 @@ import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { setStoredSession } from '../../lib/session'
-import {
-  createToken,
-  makeQueue,
-  resetQueues,
-  testBusiness,
-} from '../../test/msw/handlers'
+import { createToken, makeQueue, resetQueues, testBusiness } from '../../test/msw/handlers'
 import { renderApp } from '../../test/render-app'
 
 /** Drops a valid session so the protected /dashboard route renders. */
@@ -25,9 +20,7 @@ describe('queues list', () => {
     signIn()
     renderApp(['/dashboard'])
 
-    expect(
-      await screen.findByRole('heading', { name: 'Corte de pelo' }),
-    ).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Corte de pelo' })).toBeInTheDocument()
     expect(screen.getByText('3 personas esperando')).toBeInTheDocument()
     expect(screen.getByText('Activa')).toBeInTheDocument()
   })
@@ -46,9 +39,7 @@ describe('queues list', () => {
 
     expect(await screen.findByRole('heading', { name: 'Caja' })).toBeInTheDocument()
     expect(
-      screen.queryByText(
-        'Todavía no tienes colas. Crea la primera para empezar a recibir turnos',
-      ),
+      screen.queryByText('Todavía no tienes colas. Crea la primera para empezar a recibir turnos'),
     ).not.toBeInTheDocument()
   })
 

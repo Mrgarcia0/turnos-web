@@ -8,9 +8,7 @@ export function BusinessLayout() {
   return (
     <div className="flex min-h-svh flex-col bg-slate-50">
       <header className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 py-3">
-        <span className="truncate text-base font-semibold text-slate-900">
-          {business?.name}
-        </span>
+        <span className="truncate text-base font-semibold text-slate-900">{business?.name}</span>
         <button
           type="button"
           onClick={logout}

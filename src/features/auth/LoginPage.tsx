@@ -68,15 +68,10 @@ export function LoginPage() {
     <main className="flex min-h-svh items-center justify-center bg-slate-50 px-4 py-10">
       <div className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-sm">
         <h1 className="text-2xl font-semibold text-slate-900">Iniciar sesión</h1>
-        <p className="mt-1 text-sm text-slate-600">
-          Entra para atender las colas de tu negocio.
-        </p>
+        <p className="mt-1 text-sm text-slate-600">Entra para atender las colas de tu negocio.</p>
 
         {redirectState.message && (
-          <p
-            role="alert"
-            className="mt-4 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800"
-          >
+          <p role="alert" className="mt-4 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">
             {redirectState.message}
           </p>
         )}
@@ -118,10 +113,7 @@ export function LoginPage() {
 
         <p className="mt-6 text-center text-sm text-slate-600">
           ¿No tienes cuenta?{' '}
-          <Link
-            to="/register"
-            className="font-medium text-slate-900 underline underline-offset-4"
-          >
+          <Link to="/register" className="font-medium text-slate-900 underline underline-offset-4">
             Regístrate
           </Link>
         </p>

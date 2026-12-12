@@ -2,9 +2,7 @@ export function HomePage() {
   return (
     <main className="p-6">
       <h1 className="text-2xl font-semibold">Turnos</h1>
-      <p className="mt-2 text-slate-600">
-        Escanea el código QR de la cola para tomar tu turno.
-      </p>
+      <p className="mt-2 text-slate-600">Escanea el código QR de la cola para tomar tu turno.</p>
     </main>
   )
 }

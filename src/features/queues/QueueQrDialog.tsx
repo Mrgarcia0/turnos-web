@@ -9,12 +9,7 @@ interface QueueQrDialogProps {
 
 const QR_SIZE_PX = 512
 
-export function QueueQrDialog({
-  businessName,
-  queueName,
-  url,
-  onClose,
-}: QueueQrDialogProps) {
+export function QueueQrDialog({ businessName, queueName, url, onClose }: QueueQrDialogProps) {
   const [qrDataUrl, setQrDataUrl] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
 

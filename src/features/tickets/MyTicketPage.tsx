@@ -79,9 +79,7 @@ export function MyTicketPage() {
     <CustomerShell>
       <p className="text-center text-base font-medium text-slate-500">{ticket.queueName}</p>
 
-      <p className="text-center text-8xl font-bold tabular-nums text-slate-900">
-        {ticket.number}
-      </p>
+      <p className="text-center text-8xl font-bold tabular-nums text-slate-900">{ticket.number}</p>
 
       <p
         className={`rounded-3xl px-4 py-6 text-center text-2xl font-semibold ${

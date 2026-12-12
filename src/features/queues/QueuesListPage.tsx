@@ -12,9 +12,7 @@ export function QueuesListPage() {
     <div className="flex flex-col gap-6">
       <div>
         <h1 className="text-2xl font-semibold text-slate-900">Mis colas</h1>
-        <p className="mt-1 text-sm text-slate-600">
-          Crea, pausa y comparte el QR de tus colas.
-        </p>
+        <p className="mt-1 text-sm text-slate-600">Crea, pausa y comparte el QR de tus colas.</p>
       </div>
 
       <CreateQueueForm />
@@ -50,11 +48,7 @@ export function QueuesListPage() {
       {queues && queues.length > 0 && (
         <ul className="flex flex-col gap-3">
           {queues.map((queue) => (
-            <QueueCard
-              key={queue.id}
-              queue={queue}
-              businessName={business?.name ?? ''}
-            />
+            <QueueCard key={queue.id} queue={queue} businessName={business?.name ?? ''} />
           ))}
         </ul>
       )}

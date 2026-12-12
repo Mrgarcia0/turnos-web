@@ -43,9 +43,7 @@ export function RegisterPage() {
     <main className="flex min-h-svh items-center justify-center bg-slate-50 px-4 py-10">
       <div className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-sm">
         <h1 className="text-2xl font-semibold text-slate-900">Crear cuenta</h1>
-        <p className="mt-1 text-sm text-slate-600">
-          Registra tu negocio y empieza a dar turnos.
-        </p>
+        <p className="mt-1 text-sm text-slate-600">Registra tu negocio y empieza a dar turnos.</p>
 
         <form className="mt-6 flex flex-col gap-4" onSubmit={handleSubmit} noValidate>
           <TextField
@@ -93,10 +91,7 @@ export function RegisterPage() {
 
         <p className="mt-6 text-center text-sm text-slate-600">
           ¿Ya tienes cuenta?{' '}
-          <Link
-            to="/login"
-            className="font-medium text-slate-900 underline underline-offset-4"
-          >
+          <Link to="/login" className="font-medium text-slate-900 underline underline-offset-4">
             Inicia sesión
           </Link>
         </p>

@@ -70,7 +70,10 @@ export function toApiRequestError(error: unknown): ApiRequestError {
     })
   }
 
-  return new ApiRequestError({ code: 'UNKNOWN', message: UNEXPECTED_ERROR_MESSAGE })
+  return new ApiRequestError({
+    code: 'UNKNOWN',
+    message: UNEXPECTED_ERROR_MESSAGE,
+  })
 }
 
 export function messageForError(error: unknown): string {

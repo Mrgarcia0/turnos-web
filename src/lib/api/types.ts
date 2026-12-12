@@ -11,8 +11,7 @@ export type Queue =
   operations['listQueues']['responses'][200]['content']['application/json'][number]
 
 /** A queue as returned by the create and update endpoints. */
-export type QueueRecord =
-  operations['updateQueue']['responses'][200]['content']['application/json']
+export type QueueRecord = operations['updateQueue']['responses'][200]['content']['application/json']
 
 /** Queue info shown on the public customer page the QR points to. */
 export type PublicQueue =
@@ -23,9 +22,7 @@ export type TicketStatus =
   operations['getTicket']['responses'][200]['content']['application/json']['status']
 
 /** A ticket summary returned by the public check endpoint. */
-export type Ticket =
-  operations['getTicket']['responses'][200]['content']['application/json']
+export type Ticket = operations['getTicket']['responses'][200]['content']['application/json']
 
 /** A freshly taken ticket, as returned by the take-ticket endpoint. */
-export type TakenTicket =
-  operations['takeTicket']['responses'][201]['content']['application/json']
+export type TakenTicket = operations['takeTicket']['responses'][201]['content']['application/json']

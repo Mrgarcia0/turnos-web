@@ -85,8 +85,7 @@ export function TakeTicketPage() {
 
   const queue = publicQueue.data
   const activeTicket = storedTicketQuery.data
-  const hasActiveTicket =
-    activeTicket?.status === 'WAITING' || activeTicket?.status === 'CALLED'
+  const hasActiveTicket = activeTicket?.status === 'WAITING' || activeTicket?.status === 'CALLED'
   const isCheckingTicket = storedTicket !== null && storedTicketQuery.isPending
   const isFormDisabled = queue.isPaused || takeTicket.isPending
 
