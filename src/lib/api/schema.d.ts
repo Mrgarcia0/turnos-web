@@ -128,6 +128,26 @@ export interface paths {
         patch: operations["updateQueue"];
         trace?: never;
     };
+    "/queues/{queueId}/public": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Public queue status
+         * @description Public endpoint: shows a queue to the customer page the QR points to. Returns the queue and business names, whether the queue is paused, and how many are waiting — nothing else.
+         */
+        get: operations["getPublicQueue"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/queues/{queueId}/tickets": {
         parameters: {
             query?: never;
@@ -971,6 +991,145 @@ export interface operations {
                             /**
                              * @description Human-readable explanation
                              * @example Queue not found
+                             */
+                            message: string;
+                            /** @description Field-level problems; only present on 400 responses */
+                            details?: {
+                                /** @description Field that failed */
+                                path: string;
+                                /** @description Reason it failed */
+                                message: string;
+                            }[];
+                        };
+                    };
+                };
+            };
+        };
+    };
+    getPublicQueue: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Queue id, obtained when creating it with POST /queues */
+                queueId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Public queue status */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * @description Queue name
+                         * @example Corte de pelo
+                         */
+                        name: string;
+                        /**
+                         * @description Name of the business that owns the queue
+                         * @example Barberia Ana
+                         */
+                        businessName: string;
+                        /**
+                         * @description Whether the queue is paused
+                         * @example false
+                         */
+                        isPaused: boolean;
+                        /**
+                         * @description Tickets still waiting in this queue
+                         * @example 3
+                         */
+                        waitingCount: number;
+                    };
+                };
+            };
+            /** @description Validation error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            /**
+                             * @description Stable, machine-readable error code
+                             * @example VALIDATION_ERROR
+                             */
+                            code: string;
+                            /**
+                             * @description Human-readable explanation
+                             * @example Invalid request
+                             */
+                            message: string;
+                            /**
+                             * @description Field-level problems; only present on 400 responses
+                             * @example [
+                             *       {
+                             *         "path": "queueId",
+                             *         "message": "Invalid UUID"
+                             *       }
+                             *     ]
+                             */
+                            details?: {
+                                /** @description Field that failed */
+                                path: string;
+                                /** @description Reason it failed */
+                                message: string;
+                            }[];
+                        };
+                    };
+                };
+            };
+            /** @description Queue not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            /**
+                             * @description Stable, machine-readable error code
+                             * @example QUEUE_NOT_FOUND
+                             */
+                            code: string;
+                            /**
+                             * @description Human-readable explanation
+                             * @example Queue not found
+                             */
+                            message: string;
+                            /** @description Field-level problems; only present on 400 responses */
+                            details?: {
+                                /** @description Field that failed */
+                                path: string;
+                                /** @description Reason it failed */
+                                message: string;
+                            }[];
+                        };
+                    };
+                };
+            };
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            /**
+                             * @description Stable, machine-readable error code
+                             * @example RATE_LIMITED
+                             */
+                            code: string;
+                            /**
+                             * @description Human-readable explanation
+                             * @example Rate limit exceeded, retry in 1 minute
                              */
                             message: string;
                             /** @description Field-level problems; only present on 400 responses */

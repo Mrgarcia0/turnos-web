@@ -1,5 +1,5 @@
 import { http, HttpResponse } from 'msw'
-import type { Queue, QueueRecord } from '../../lib/api/types'
+import type { PublicQueue, Queue, QueueRecord, Ticket } from '../../lib/api/types'
 
 const API_URL = import.meta.env.VITE_API_URL
 
@@ -57,6 +57,52 @@ function toQueueRecord(queue: Queue): QueueRecord {
     name: queue.name,
     isPaused: queue.isPaused,
     createdAt: queue.createdAt,
+  }
+}
+
+// The public customer pages read a queue's public view and the tickets taken
+// from it. They live in mutable stores so taking a ticket and checking it back
+// behave like the real API within a single test.
+interface StoredPublicTicket extends Ticket {
+  queueId: string
+}
+
+let publicQueues = new Map<string, PublicQueue>()
+let publicTickets = new Map<string, StoredPublicTicket>()
+let nextTicketNumber = new Map<string, number>()
+
+export function resetPublicQueues(): void {
+  publicQueues = new Map()
+  publicTickets = new Map()
+  nextTicketNumber = new Map()
+}
+
+export function setPublicQueue(queueId: string, queue: PublicQueue): void {
+  publicQueues.set(queueId, queue)
+}
+
+export function addPublicTicket(ticketId: string, ticket: StoredPublicTicket): void {
+  publicTickets.set(ticketId, ticket)
+}
+
+export function makePublicQueue(overrides: Partial<PublicQueue> = {}): PublicQueue {
+  return {
+    name: 'Corte de pelo',
+    businessName: 'Peluquería Ana',
+    isPaused: false,
+    waitingCount: 3,
+    ...overrides,
+  }
+}
+
+export function makePublicTicket(overrides: Partial<StoredPublicTicket> = {}): StoredPublicTicket {
+  return {
+    queueId: '018f1f2e-1c3f-7c1a-9f2b-6b1d0a5c9e11',
+    number: 5,
+    status: 'WAITING',
+    queueName: 'Corte de pelo',
+    position: 2,
+    ...overrides,
   }
 }
 
@@ -130,5 +176,70 @@ export const handlers = [
     }
 
     return HttpResponse.json(toQueueRecord(queue))
+  }),
+
+  http.get(`${API_URL}/queues/:queueId/public`, ({ params }) => {
+    const queue = publicQueues.get(String(params.queueId))
+
+    if (!queue) {
+      return HttpResponse.json(
+        { error: { code: 'QUEUE_NOT_FOUND', message: 'Queue not found' } },
+        { status: 404 },
+      )
+    }
+
+    return HttpResponse.json(queue)
+  }),
+
+  http.post(`${API_URL}/queues/:queueId/tickets`, ({ params }) => {
+    const queueId = String(params.queueId)
+    const queue = publicQueues.get(queueId)
+
+    if (!queue) {
+      return HttpResponse.json(
+        { error: { code: 'QUEUE_NOT_FOUND', message: 'Queue not found' } },
+        { status: 404 },
+      )
+    }
+
+    if (queue.isPaused) {
+      return HttpResponse.json(
+        { error: { code: 'QUEUE_PAUSED', message: 'Queue is paused' } },
+        { status: 409 },
+      )
+    }
+
+    const number = (nextTicketNumber.get(queueId) ?? 0) + 1
+    nextTicketNumber.set(queueId, number)
+
+    const id = `018f1f2e-1c3f-7c1a-9f2b-6b1d0a5c9${String(number).padStart(2, '0')}`
+
+    publicTickets.set(id, {
+      queueId,
+      number,
+      status: 'WAITING',
+      queueName: queue.name,
+      position: 0,
+    })
+
+    return HttpResponse.json({ id, number, status: 'WAITING', position: 0 }, { status: 201 })
+  }),
+
+  http.get(`${API_URL}/tickets/:id`, ({ params }) => {
+    const ticket = publicTickets.get(String(params.id))
+
+    if (!ticket) {
+      return HttpResponse.json(
+        { error: { code: 'TICKET_NOT_FOUND', message: 'Ticket not found' } },
+        { status: 404 },
+      )
+    }
+
+    return HttpResponse.json({
+      number: ticket.number,
+      status: ticket.status,
+      queueName: ticket.queueName,
+      position: ticket.position,
+    })
   }),
 ]
