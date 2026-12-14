@@ -26,3 +26,7 @@ export type Ticket = operations['getTicket']['responses'][200]['content']['appli
 
 /** A freshly taken ticket, as returned by the take-ticket endpoint. */
 export type TakenTicket = operations['takeTicket']['responses'][201]['content']['application/json']
+
+/** A ticket as the business sees it: the customer name plus its timing. */
+export type QueueTicket =
+  operations['listQueueTickets']['responses'][200]['content']['application/json'][number]

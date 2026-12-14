@@ -1,5 +1,5 @@
 import { http, HttpResponse } from 'msw'
-import type { PublicQueue, Queue, QueueRecord, Ticket } from '../../lib/api/types'
+import type { PublicQueue, Queue, QueueRecord, QueueTicket, Ticket } from '../../lib/api/types'
 
 const API_URL = import.meta.env.VITE_API_URL
 
@@ -104,6 +104,60 @@ export function makePublicTicket(overrides: Partial<StoredPublicTicket> = {}): S
     position: 2,
     ...overrides,
   }
+}
+
+// The business panel reads a queue's tickets by status and moves them along
+// (call, serve, absent). It keeps its own store so it stays independent from
+// the public customer pages within a single test.
+let panelTickets = new Map<string, QueueTicket[]>()
+
+export function resetPanelTickets(): void {
+  panelTickets = new Map()
+}
+
+/** Seeds the tickets of a queue the way the panel would list them. */
+export function setPanelQueue(queueId: string, tickets: QueueTicket[]): void {
+  panelTickets.set(
+    queueId,
+    tickets.map((ticket) => ({ ...ticket })),
+  )
+}
+
+export function makePanelTicket(overrides: Partial<QueueTicket> = {}): QueueTicket {
+  return {
+    id: '018f1f2e-1c3f-7c1a-9f2b-6b1d0a5c9a01',
+    number: 1,
+    customerName: 'Ana',
+    status: 'WAITING',
+    takenAt: '2026-02-01T10:00:00.000Z',
+    calledAt: null,
+    finishedAt: null,
+    ...overrides,
+  }
+}
+
+/** Completes a called ticket, the way serve and absent do. */
+function completePanelTicket(ticketId: string, outcome: 'SERVED' | 'ABSENT') {
+  const ticket = [...panelTickets.values()].flat().find((candidate) => candidate.id === ticketId)
+
+  if (!ticket) {
+    return HttpResponse.json(
+      { error: { code: 'TICKET_NOT_FOUND', message: 'Ticket not found' } },
+      { status: 404 },
+    )
+  }
+
+  if (ticket.status !== 'CALLED') {
+    return HttpResponse.json(
+      { error: { code: 'INVALID_TICKET_STATE', message: 'Only a called ticket can be completed' } },
+      { status: 409 },
+    )
+  }
+
+  ticket.status = outcome
+  ticket.finishedAt = '2026-02-01T10:10:00.000Z'
+
+  return HttpResponse.json(ticket)
 }
 
 export const handlers = [
@@ -247,4 +301,51 @@ export const handlers = [
       position: ticket.position,
     })
   }),
+
+  http.get(`${API_URL}/queues/:queueId/tickets`, ({ params, request }) => {
+    const tickets = panelTickets.get(String(params.queueId))
+
+    if (!tickets) {
+      return HttpResponse.json(
+        { error: { code: 'QUEUE_NOT_FOUND', message: 'Queue not found' } },
+        { status: 404 },
+      )
+    }
+
+    const status = new URL(request.url).searchParams.get('status')
+
+    return HttpResponse.json(
+      status ? tickets.filter((ticket) => ticket.status === status) : tickets,
+    )
+  }),
+
+  http.post(`${API_URL}/queues/:queueId/call-next`, ({ params }) => {
+    const tickets = panelTickets.get(String(params.queueId))
+
+    if (!tickets) {
+      return HttpResponse.json(
+        { error: { code: 'QUEUE_NOT_FOUND', message: 'Queue not found' } },
+        { status: 404 },
+      )
+    }
+
+    const next = tickets.find((ticket) => ticket.status === 'WAITING')
+
+    if (!next) {
+      return new HttpResponse(null, { status: 204 })
+    }
+
+    next.status = 'CALLED'
+    next.calledAt = '2026-02-01T10:05:00.000Z'
+
+    return HttpResponse.json(next)
+  }),
+
+  http.patch(`${API_URL}/tickets/:id/serve`, ({ params }) =>
+    completePanelTicket(String(params.id), 'SERVED'),
+  ),
+
+  http.patch(`${API_URL}/tickets/:id/absent`, ({ params }) =>
+    completePanelTicket(String(params.id), 'ABSENT'),
+  ),
 ]
