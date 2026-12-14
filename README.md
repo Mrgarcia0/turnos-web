@@ -25,7 +25,7 @@ Small businesses manage walk-in lines with paper or by shouting a name, and the 
 
 | Landing                                  | Taking a ticket                                  | Customer's turn                          |
 | ---------------------------------------- | ------------------------------------------------ | ---------------------------------------- |
-| ![Landing](docs/screenshots/landing.png) | ![Take ticket](docs/screenshots/take-ticket.png) | ![My turn](docs/screenshots/my-turn.png) |
+| ![Landing](docs/screenshots/landing.png) | ![Take ticket](docs/screenshots/take-ticket.jpg) | ![My turn](docs/screenshots/my-turn.jpg) |
 
 | My queues                                 | Queue panel                          | QR code                        |
 | ----------------------------------------- | ------------------------------------ | ------------------------------ |
