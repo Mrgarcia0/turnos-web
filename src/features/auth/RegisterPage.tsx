@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { fieldErrorsForError, messageForError } from '../../lib/api/errors'
+import { useDocumentTitle } from '../../lib/useDocumentTitle'
 import { TextField } from './TextField'
 import { useAuth } from './useAuth'
 import { validateRegister } from './validation'
@@ -15,6 +16,8 @@ export function RegisterPage() {
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
   const [formError, setFormError] = useState<string | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
+
+  useDocumentTitle('Crear cuenta')
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()

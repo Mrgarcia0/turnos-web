@@ -1,6 +1,7 @@
 import { useMemo, useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { messageForError, toApiRequestError } from '../../lib/api/errors'
+import { useDocumentTitle } from '../../lib/useDocumentTitle'
 import { TextField } from '../auth/TextField'
 import { CustomerShell } from './CustomerShell'
 import { usePublicQueue, useTakeTicket, useTicket } from './queries'
@@ -30,6 +31,8 @@ export function TakeTicketPage() {
   const [nameError, setNameError] = useState<string | null>(null)
   const [formError, setFormError] = useState<string | null>(null)
   const takeTicket = useTakeTicket(queueId)
+
+  useDocumentTitle(publicQueue.data?.name)
 
   const handleNameChange = (value: string) => {
     setCustomerName(value)

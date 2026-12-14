@@ -1,4 +1,5 @@
 import { messageForError } from '../../lib/api/errors'
+import { useDocumentTitle } from '../../lib/useDocumentTitle'
 import { useAuth } from '../auth/useAuth'
 import { CreateQueueForm } from './CreateQueueForm'
 import { QueueCard } from './QueueCard'
@@ -7,6 +8,8 @@ import { useQueues } from './queries'
 export function QueuesListPage() {
   const { business } = useAuth()
   const { data: queues, isPending, isError, error, refetch } = useQueues()
+
+  useDocumentTitle('Mis colas')
 
   return (
     <div className="flex flex-col gap-6">

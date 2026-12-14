@@ -3,6 +3,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { Link, useParams } from 'react-router'
 import { messageForError, toApiRequestError } from '../../lib/api/errors'
 import type { QueueTicket } from '../../lib/api/types'
+import { useDocumentTitle } from '../../lib/useDocumentTitle'
 import { useAuth } from '../auth/useAuth'
 import { publicQueueUrl } from './publicQueueUrl'
 import { QueueQrDialog } from './QueueQrDialog'
@@ -78,6 +79,8 @@ export function QueuePanelPage() {
   const ticketsError = calledQuery.error ?? waitingQuery.error
   const isQueueMissing =
     ticketsError !== undefined && toApiRequestError(ticketsError).code === 'QUEUE_NOT_FOUND'
+
+  useDocumentTitle(queue?.name)
 
   const handleActionError = async (error: unknown) => {
     if (toApiRequestError(error).code === 'INVALID_TICKET_STATE') {

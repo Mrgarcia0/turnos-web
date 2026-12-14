@@ -5,6 +5,7 @@ import { RegisterPage } from '../features/auth/RegisterPage'
 import { RequireAuth } from '../features/auth/RequireAuth'
 import { BusinessLayout } from '../features/business/BusinessLayout'
 import { HomePage } from '../features/home/HomePage'
+import { NotFoundPage } from '../features/home/NotFoundPage'
 import { QueuePanelPage } from '../features/queues/QueuePanelPage'
 import { QueuesListPage } from '../features/queues/QueuesListPage'
 import { MyTicketPage } from '../features/tickets/MyTicketPage'
@@ -38,6 +39,8 @@ export const routes: RouteObject[] = [
           },
         ],
       },
+      // Catches every other address so a typo lands on a friendly page.
+      { path: '*', element: <NotFoundPage /> },
     ],
   },
 ]

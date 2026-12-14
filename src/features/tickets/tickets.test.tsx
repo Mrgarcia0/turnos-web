@@ -115,6 +115,18 @@ describe('ticket page', () => {
     expect(await screen.findByText(message)).toBeInTheDocument()
   })
 
+  it('names the tab after the turn', async () => {
+    addPublicTicket(
+      STORED_TICKET_ID,
+      makePublicTicket({ queueId: QUEUE_ID, number: 12, status: 'WAITING', position: 0 }),
+    )
+
+    renderApp([`/t/${STORED_TICKET_ID}`])
+
+    expect(await screen.findByText('¡Eres el siguiente!')).toBeInTheDocument()
+    expect(document.title).toBe('Turno 12 · Turnos')
+  })
+
   it('announces the called turn in the tab title', async () => {
     addPublicTicket(
       STORED_TICKET_ID,
@@ -124,6 +136,6 @@ describe('ticket page', () => {
     renderApp([`/t/${STORED_TICKET_ID}`])
 
     expect(await screen.findByText('¡Es tu turno! Acércate al local')).toBeInTheDocument()
-    expect(document.title).toBe('¡Es tu turno! · Tu turno')
+    expect(document.title).toBe('¡Es tu turno! · Turnos')
   })
 })

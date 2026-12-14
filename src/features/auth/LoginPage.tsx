@@ -6,6 +6,7 @@ import {
   RATE_LIMITED_ERROR_MESSAGE,
   toApiRequestError,
 } from '../../lib/api/errors'
+import { useDocumentTitle } from '../../lib/useDocumentTitle'
 import { TextField } from './TextField'
 import { useAuth } from './useAuth'
 import { validateLogin } from './validation'
@@ -30,6 +31,8 @@ export function LoginPage() {
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
   const [formError, setFormError] = useState<string | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
+
+  useDocumentTitle('Iniciar sesión')
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()

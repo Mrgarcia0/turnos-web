@@ -1,14 +1,25 @@
 import { useEffect } from 'react'
 import { useParams } from 'react-router'
 import { messageForError, toApiRequestError } from '../../lib/api/errors'
-import type { Ticket } from '../../lib/api/types'
+import type { Ticket, TicketStatus } from '../../lib/api/types'
+import { useDocumentTitle } from '../../lib/useDocumentTitle'
 import { CustomerShell } from './CustomerShell'
 import { useTicket } from './queries'
 
-const BASE_TITLE = 'Tu turno'
-const CALLED_TITLE = '¡Es tu turno! · Tu turno'
 const TICKET_NOT_FOUND_MESSAGE = 'No encontramos este turno'
 const CALLED_VIBRATION_PATTERN = [200, 100, 200]
+
+/** The tab title: the turn number while waiting, a shout once it is called. */
+function tabTitle(
+  status: TicketStatus | undefined,
+  number: number | undefined,
+): string | undefined {
+  if (status === 'CALLED') {
+    return '¡Es tu turno!'
+  }
+
+  return number === undefined ? undefined : `Turno ${number}`
+}
 
 /** The line the customer reads, driven by the ticket status. */
 function statusMessage(ticket: Ticket): string {
@@ -34,14 +45,8 @@ export function MyTicketPage() {
   const ticketQuery = useTicket(ticketId ?? null)
   const status = ticketQuery.data?.status
 
-  // Announce the turn in the tab title, and reset it when leaving the page.
-  useEffect(() => {
-    document.title = status === 'CALLED' ? CALLED_TITLE : BASE_TITLE
-
-    return () => {
-      document.title = BASE_TITLE
-    }
-  }, [status])
+  // Name the tab after the turn, and shout in it once the turn is called.
+  useDocumentTitle(tabTitle(status, ticketQuery.data?.number))
 
   useEffect(() => {
     if (status === 'CALLED' && typeof navigator.vibrate === 'function') {
