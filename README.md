@@ -1,5 +1,7 @@
 # turnos-web
 
+[![CI](https://github.com/Mrgarcia0/turnos-web/actions/workflows/ci.yml/badge.svg)](https://github.com/Mrgarcia0/turnos-web/actions/workflows/ci.yml)
+
 Frontend de **turnos-api**: la web donde cada negocio gestiona sus colas y turnos, y donde sus clientes toman turno escaneando un QR.
 
 Stack: React 19 + TypeScript (strict) + Vite, React Router, TanStack Query, Tailwind CSS v4 y un cliente tipado con `openapi-fetch` cuyos tipos se generan con `openapi-typescript` desde el OpenAPI de la API. Las pruebas usan Vitest + Testing Library + user-event + MSW.
