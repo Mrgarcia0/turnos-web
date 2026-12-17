@@ -6,6 +6,13 @@ The web frontend for [Turnos API](https://github.com/Mrgarcia0/turnos-api): the 
 
 A customer points their phone at the QR code taped to the counter, types a name, and gets a ticket — no account, no app. From that moment the page shows how many people are ahead and updates by itself, so they can wait sitting down instead of standing in line.
 
+## Live demo
+
+- **App:** https://turnos-web-257g.onrender.com
+- **API docs:** https://turnos-api-toxt.onrender.com/docs
+
+Hosted on Render's free plan: the API sleeps after 15 minutes of inactivity, so the first request can take up to a minute.
+
 ## The problem
 
 Small businesses manage walk-in lines with paper or by shouting a name, and the customer has no way to know how many people are ahead or how long the wait is. **Turnos Web** puts that queue in the customer's pocket: the business prints one QR code per queue, the customer scans it and follows their turn from the phone, and the business calls the next person from a panel built for one hand and a small screen.
